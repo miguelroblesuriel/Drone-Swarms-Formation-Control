@@ -1,5 +1,7 @@
 load('data.mat');
 K = 30000;
+blue = [0.00 0.45 0.74];
+orange = [0.90 0.60 0.00];
 mobile = [0,0,0,1,1,1,1];
 m = find(mobile);
 f = find(~mobile);
@@ -25,11 +27,11 @@ fprintf('Final formation error:   %.4f m\n', delta(end));
 
 figure
 hold on
-h_traj = plot(squeeze(z_history(m,1,:))', squeeze(z_history(m,2,:))', 'b--');
-h_fixed = plot(z_star(f,1), z_star(f,2), 'ro', 'MarkerFaceColor','r');
-h_initial = plot(z_history(m,1,1), z_history(m,2,1), 'bo');
-h_final = plot(z(m,1), z(m,2), 'bo', 'MarkerFaceColor','b');
-h_target = plot(z_star(m,1), z_star(m,2), 'kx', 'MarkerSize',10);
+h_traj = plot(squeeze(z_history(m,1,:))', squeeze(z_history(m,2,:))', '--', 'Color',blue, 'LineWidth',1.5);
+h_fixed = plot(z_star(f,1), z_star(f,2), 'o', 'MarkerSize',9, 'MarkerFaceColor',orange, 'MarkerEdgeColor',orange);
+h_initial = plot(z_history(m,1,1), z_history(m,2,1), 'o', 'MarkerSize',8, 'MarkerFaceColor','none', 'MarkerEdgeColor',blue, 'LineWidth',1.5);
+h_final = plot(z(m,1), z(m,2), 'o', 'MarkerSize',7, 'MarkerFaceColor',blue, 'MarkerEdgeColor',blue);
+h_target = plot(z_star(m,1), z_star(m,2), 'kx', 'MarkerSize',11, 'LineWidth',1.5);
 axis equal
 grid on
 xlabel('x [m]')
@@ -40,7 +42,7 @@ legend([h_fixed,h_initial,h_target,h_final,h_traj(1)], ...
     'Location','southoutside')
 
 figure
-plot((0:K)*dt, delta)
+plot((0:K)*dt, delta, 'Color',blue, 'LineWidth',1.8)
 grid on
 xlabel('Time [s]')
 ylabel('\delta(k) [m]')
